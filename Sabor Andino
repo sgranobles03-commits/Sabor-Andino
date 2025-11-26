@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conectando el Café de Colombia | Plataforma de Comercio Justo</title>
+    <!-- Carga de Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuración de Fuente (Inter) y Colores Personalizados para un look premium/Apple --><style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        
+        :root {
+            --color-primary: #1e3a8a; /* Azul oscuro elegante */
+            --color-secondary: #fcd34d; /* Amarillo suave para acentos */
+            --color-text-dark: #1f2937;
+            --color-text-light: #4b5563;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff; /* Fondo blanco inmaculado */
+            color: var(--color-text-dark);
+        }
+
+        /* Estilo para las secciones de contenido */
+        .content-section {
+            padding-top: 6rem;
+            padding-bottom: 6rem;
+            opacity: 0; /* Inicialmente oculto para el efecto de fade-in */
+            transform: translateY(20px);
+            transition: opacity 1.0s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Estilo de botón principal tipo "Apple" */
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.1s;
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.2);
+        }
+        .btn-primary:hover {
+            background-color: #1e40af; /* Tono más oscuro al pasar el mouse */
+            transform: translateY(-1px);
+        }
+        
+        /* Estilo para el botón de IA (AHORA AZUL CON DEGRADADO Y MOVIMIENTO) */
+        .btn-ai {
+            /* Degradado de azul medio a azul oscuro */
+            background-image: linear-gradient(to right, #2563eb, #1e3a8a); /* blue-600 a blue-900 */
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            /* Añadimos transición para el movimiento y la sombra */
+            transition: all 0.2s ease-in-out; 
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3); /* Sombra inicial con color azul */
+        }
+        .btn-ai:hover {
+            /* Cambio de degradado al pasar el mouse */
+            background-image: linear-gradient(to right, #1e3a8a, #2563eb);
+            transform: translateY(-2px); /* Ligeramente más arriba */
+            box-shadow: 0 8px 20px rgba(30, 58, 138, 0.4); /* Sombra más grande para el efecto "flotante" */
+        }
+
+        /* Estilo del logo (usando SVG) */
+        .coffee-logo {
+            width: 32px;
+            height: 32px;
+            stroke: var(--color-primary);
+            stroke-width: 2.5;
+        }
+
+        /* Estilo para la imagen del café (NUEVA IMAGEN CON FONDO DE CAFÉ) */
+        .coffee-image-container {
+            min-height: 400px;
+            /* Placeholder: Fondo de granos de café con texto personalizado */
+            background: url('https://placehold.co/1200x600/2C2C2C/EAEAEA?text=CAFÉ+PREMIUM+COLOMBIANO+PARA+EL+MUNDO') no-repeat center center;
+            background-size: cover;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Fondo limpio para la sección de solución */
+        #solution-bg {
+            background-color: #f7f7f7;
+            /* Suave degradado para un look más "premium" */
+            background-image: linear-gradient(180deg, #ffffff 0%, #f7f7f7 100%);
+        }
+        
+        /* Estilos para la card de resultados de IA */
+        .result-card {
+            border-left: 4px solid var(--color-primary);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navbar Minimalista (Header) --><header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex justify-between items-center">
+            <!-- Logo (Utilizando el icono proporcionado como SVG en línea) --><a href="#" class="flex items-center space-x-2">
+                <!-- SVG del logo de grano de café en un cuadrado redondeado --><svg class="coffee-logo" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="2" y="2" width="20" height="20" rx="6" stroke-linecap="round"/>
+                    <path d="M12 5C10.5 5 9 7 9 12C9 17 10.5 19 12 19C13.5 19 15 17 15 12C15 7 13.5 5 12 5Z" fill="none" stroke="currentColor"/>
+                    <path d="M12 5L12 19" stroke="currentColor" stroke-linecap="round"/>
+                </svg>
+                <!-- Nombre de la compañía actualizado a Sabor Andino --><span class="text-xl font-bold tracking-tight text-gray-800">Sabor Andino</span>
+            </a>
+            
+            <!-- Botón de CTA en el Header --><button onclick="document.getElementById('waitlist-form').scrollIntoView({ behavior: 'smooth' });" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors hidden sm:block">
+                Únete a la Beta
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. Hero Section (Inspirado en Apple) --><section class="min-h-[80vh] flex items-center justify-center text-center px-4 pt-16 content-section fade-in" id="hero">
+            <div class="max-w-4xl mx-auto">
+                <!-- Se ha corregido el recorte de la cabecera aumentando el padding vertical a 'py-4' --><h1 class="text-6xl sm:text-7xl lg:text-8xl font-extrabold tracking-tighter text-gray-900 leading-relaxed mb-12 py-4">
+                    <span class="block bg-clip-text text-transparent bg-gradient-to-r from-gray-900 to-gray-600">
+                        Estamos construyendo algo grande.
+                    </span>
+                </h1>
+                <!-- Se eliminó el margen superior negativo (-mt-16) del párrafo para restaurar el flujo normal. --><p class="text-xl sm:text-2xl text-gray-500 font-light mb-10 max-w-2xl mx-auto">
+                    Muy pronto conocerás la plataforma que transformará la forma de conectar productores y compradores en el mercado cafetero colombiano.
+                </p>
+                <button onclick="document.getElementById('waitlist-form').scrollIntoView({ behavior: 'smooth' });" class="btn-primary text-lg">
+                    Sé el primero en saberlo
+                </button>
+            </div>
+        </section>
+
+        <!-- Placeholder Visual de Producto (Tipo pantalla de app o producto) --><section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 content-section">
+            <div class="coffee-image-container w-full h-auto">
+                <!-- Imagen de alto impacto con placeholder actualizado para look luxury --></div>
+        </section>
+
+        <!-- 2. Nuestra Visión / Quiénes Somos --><section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 content-section" id="vision">
+            <div class="grid md:grid-cols-2 gap-12 items-start">
+                <div>
+                    <span class="text-sm font-semibold uppercase tracking-widest text-gray-400">Nuestra Misión</span>
+                    <h2 class="text-4xl font-bold text-gray-900 mt-2 mb-6">Digitalizando la esencia del café.</h2>
+                </div>
+                <div>
+                    <p class="text-lg text-gray-600 mb-4">
+                        Nuestra visión es simple: crear una cadena de suministro de café justa, transparente y eficiente. La tecnología es nuestro medio para conectar directamente la pasión del caficultor colombiano con la demanda global de café de especialidad.
+                    </p>
+                    <p class="text-lg text-gray-600">
+                        Estamos en la fase piloto, diseñando una plataforma robusta que no solo facilita el comercio, sino que empodera a los pequeños productores a través de la visibilidad y el acceso directo al mercado. Esto es más que comercio; es **comercio justo real**.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. El Problema y Nuestra Solución (Clean BG) --><section class="content-section" id="solution-bg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto">
+                    <span class="text-sm font-semibold uppercase tracking-widest text-gray-400">La Transformación</span>
+                    <h2 class="text-5xl font-extrabold text-gray-900 mt-2 mb-12">Transparencia, Trazabilidad, Futuro.</h2>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8 text-center">
+                    <!-- Columna 1: El Problema --><div class="p-8 bg-white rounded-2xl shadow-xl transition-shadow duration-300 hover:shadow-2xl">
+                        <div class="text-5xl mb-4" role="img" aria-label="Icono de barrera">🚫</div>
+                        <h3 class="text-xl font-bold mb-3 text-gray-800">El Desafío Actual</h3>
+                        <p class="text-gray-500">
+                            La cadena tradicional es opaca e ineficiente. Los pequeños productores reciben precios injustos y los compradores no tienen trazabilidad ni acceso directo a la información del origen de su café.
+                        </p>
+                    </div>
+
+                    <!-- Columna 2: La Solución --><div class="p-8 bg-white rounded-2xl shadow-xl transition-shadow duration-300 hover:shadow-2xl">
+                        <div class="text-5xl mb-4" role="img" aria-label="Icono de código">💻</div>
+                        <h3 class="text-xl font-bold mb-3 text-gray-800">Nuestra Plataforma</h3>
+                        <p class="text-gray-500">
+                            Una plataforma digital que conecta ambos extremos, ofreciendo perfiles detallados, herramientas de gestión para fincas y garantizando una transparencia total en cada transacción.
+                        </p>
+                    </div>
+
+                    <!-- Columna 3: El Resultado --><div class="p-8 bg-white rounded-2xl shadow-xl transition-shadow duration-300 hover:shadow-2xl">
+                        <div class="text-5xl mb-4" role="img" aria-label="Icono de crecimiento">📈</div>
+                        <h3 class="text-xl font-bold mb-3 text-gray-800">Un Mercado Transformado</h3>
+                        <p class="text-gray-500">
+                            Más rentabilidad para el productor, café de calidad superior para el comprador y la digitalización completa de la cadena cafetera colombiana.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Beneficios para Productores y Compradores (Separados) --><section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 content-section">
+            <h2 class="text-4xl font-bold text-gray-900 mb-12 text-center">Un Ecosistema de Ganar-Ganar.</h2>
+
+            <div class="grid lg:grid-cols-2 gap-16">
+                <!-- Beneficios para Productores --><div class="p-8 bg-gray-50 rounded-xl">
+                    <!-- Título actualizado: sin emoji ni negrita extra --><h3 class="text-2xl font-semibold mb-4 text-gray-800">
+                        Productores
+                    </h3>
+                    <ul class="space-y-4 text-lg text-gray-600">
+                        <li class="flex items-start">
+                            <span class="text-green-500 text-xl mr-3 mt-1">✓</span>
+                            <div>Precios Justos: Acceso directo a compradores internacionales y precios premium.</div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-500 text-xl mr-3 mt-1">✓</span>
+                            <div>Herramientas de Gestión: Software para manejar inventario, procesos y calidad.</div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-500 text-xl mr-3 mt-1">✓</span>
+                            <div>Trazabilidad y Visibilidad: Historia completa de la finca, perfiles sensoriales y trazabilidad real.</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Beneficios para Compradores --><div class="p-8 bg-gray-50 rounded-xl">
+                    <!-- Título actualizado: sin emoji ni negrita extra --><h3 class="text-2xl font-semibold mb-4 text-gray-800">
+                        Compradores
+                    </h3>
+                    <ul class="space-y-4 text-lg text-gray-600">
+                        <li class="flex items-start">
+                            <span class="text-green-500 text-xl mr-3 mt-1">✓</span>
+                            <div>Acceso Directo: Conexión sin intermediarios a café de especialidad único.</div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-500 text-xl mr-3 mt-1">✓</span>
+                            <div>Transparencia: Conoce el impacto de tu compra y asegura el comercio ético.</div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-500 text-xl mr-3 mt-1">✓</span>
+                            <div>Calidad Garantizada: Información detallada (perfiles sensoriales) y trazabilidad completa.</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 5. Característica impulsada por LLM: Generador de Perfiles de Café --><section class="content-section bg-blue-50" id="gemini-feature">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <span class="text-sm font-semibold uppercase tracking-widest text-blue-700">Impulsado por Gemini AI</span>
+                    <h2 class="text-4xl font-extrabold text-gray-900 mt-2 mb-4">Descubre tu Café Ideal</h2>
+                    <p class="text-lg text-gray-600 mb-8">
+                        Describe el perfil de sabor de un café (ej: "notas de chocolate oscuro y aroma floral") y nuestra IA generará el maridaje perfecto y una descripción de marketing.
+                    </p>
+                </div>
+
+                <!-- Interfaz de entrada --><form id="coffeeProfileForm" class="flex flex-col gap-4 max-w-2xl mx-auto">
+                    <textarea id="profileInput" rows="3" placeholder="Ejemplo: Café con cuerpo, acidez media, toques a caramelo y nuez." 
+                              class="w-full p-4 rounded-xl border border-gray-300 focus:ring-blue-500 focus:border-blue-500 text-lg resize-none"></textarea>
+                    
+                    <button type="submit" id="generateButton" class="btn-ai text-lg flex items-center justify-center space-x-2">
+                        <!-- Se eliminó el icono SVG de chispa --><span>Generar Perfil y Maridaje</span>
+                    </button>
+                </form>
+
+                <!-- Área de resultados y carga --><div id="resultsArea" class="mt-12 max-w-3xl mx-auto">
+                    <!-- Loader --><div id="loader" class="hidden text-center text-blue-600 font-semibold">
+                        <svg class="animate-spin h-5 w-5 mr-3 inline text-blue-500" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                        Analizando sabores... Esto puede tomar unos segundos.
+                    </div>
+                    
+                    <!-- Tarjeta de resultados --><div id="resultCard" class="hidden bg-white p-6 rounded-2xl shadow-xl result-card">
+                        <h3 class="text-2xl font-bold mb-4 text-gray-900">Resultados Generados</h3>
+                        
+                        <div class="mb-5">
+                            <p class="text-sm font-semibold text-gray-500 uppercase">Maridaje Sugerido 🍽️</p>
+                            <p id="pairingResult" class="text-xl font-medium text-blue-800 mt-1"></p>
+                        </div>
+
+                        <div>
+                            <p class="text-sm font-semibold text-gray-500 uppercase">Descripción de Marketing (Draft) ✍️</p>
+                            <p id="descriptionResult" class="text-lg text-gray-700 mt-1 italic"></p>
+                        </div>
+                    </div>
+
+                    <!-- Mensaje de Error (Custom Modal/Box) --><div id="errorBox" class="hidden bg-red-100 border-l-4 border-red-500 text-red-700 p-4 rounded-lg" role="alert">
+                        <p class="font-bold">Error de Conexión</p>
+                        <p id="errorMessage"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Llamada a la Acción / Lista de Espera (Waitlist) --><section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 content-section" id="waitlist-form">
+            <div class="p-10 text-center rounded-3xl bg-gray-900 text-white shadow-3xl">
+                <h2 class="text-4xl font-extrabold mb-4 tracking-tight">Sé parte de la revolución cafetera.</h2>
+                <p class="text-xl text-gray-300 mb-8">
+                    Estamos próximos a lanzar la versión Beta. Regístrate para ser notificado primero y obtener acceso exclusivo.
+                </p>
+
+                <!-- Formulario simple de Email --><form id="waitlistForm" class="max-w-lg mx-auto">
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <input type="email" id="emailInput" placeholder="Introduce tu email" required class="flex-grow p-3 rounded-full border-2 border-gray-700 bg-gray-800 text-white placeholder-gray-400 focus:ring-blue-500 focus:border-blue-500">
+                        <button type="submit" id="submitButton" class="btn-primary flex-shrink-0 bg-blue-500 hover:bg-blue-600 text-white transition-all duration-200">
+                            Unirse a la Lista de Espera
+                        </button>
+                    </div>
+                    <p id="message" class="mt-4 text-sm font-medium text-green-400 opacity-0 transition-opacity duration-300"></p>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Minimalista --><footer class="border-t border-gray-100 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row justify-between items-center text-sm text-gray-500">
+            <!-- Nombre de la compañía actualizado a Sabor Andino --><p>&copy; 2025 Sabor Andino. Todos los derechos reservados.</p>
+            <nav class="mt-4 sm:mt-0 space-x-4">
+                <a href="#" class="hover:text-gray-900 transition-colors">Privacidad</a>
+                <a href="#" class="hover:text-gray-900 transition-colors">Términos</a>
+                <a href="#" class="hover:text-gray-900 transition-colors">Contacto</a>
+            </nav>
+        </div>
+    </footer>
+
+    <!-- JavaScript para Firebase, Animaciones, Lista de Espera y Gemini API --><script type="module">
+        // Importación de módulos de Firebase
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, serverTimestamp, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Global Firebase variables
+        let app, db, auth;
+        let userId = null;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+        
+        // Function to initialize Firebase and authenticate
+        async function initializeFirebase() {
+            try {
+                // Initialize Firebase App
+                app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+                
+                // Mandatory: set log level for debugging
+                setLogLevel('Debug');
+
+                // Authentication: Use custom token if available, otherwise sign in anonymously
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                // Wait for the auth state to be resolved
+                await new Promise(resolve => {
+                    const unsubscribe = onAuthStateChanged(auth, (user) => {
+                        if (user) {
+                            userId = user.uid;
+                            resolve(user);
+                            unsubscribe();
+                        } else {
+                            // If user is null (sign-in failed or anonymous sign-in in progress), use a fallback ID
+                            userId = crypto.randomUUID();
+                            resolve(); 
+                            unsubscribe();
+                        }
+                    });
+                });
+
+                console.log("Firebase initialized. User ID:", userId);
+
+            } catch (error) {
+                console.error("Error initializing Firebase or signing in:", error);
+            }
+        }
+        
+        // Function to get the correct collection reference for the private waitlist
+        function getWaitlistCollectionRef() {
+            // Path: /artifacts/{appId}/users/{userId}/waitlist
+            if (!db || !userId) {
+                console.error("Database not initialized or user ID not available.");
+                return null;
+            }
+            return collection(db, `artifacts/${appId}/users/${userId}/waitlist`);
+        }
+        
+        // --- Gemini API Logic ---
+        // Configuración de la API de Gemini
+        const API_KEY = ""; // La clave se proporcionará automáticamente en el entorno de Canvas
+        const MODEL_NAME = "gemini-2.5-flash-preview-09-2025";
+        const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${API_KEY}`;
+        const MAX_RETRIES = 5;
+        const INITIAL_DELAY_MS = 1000; // 1 segundo
+        
+        // Esquema de respuesta JSON deseado para el LLM
+        const RESPONSE_SCHEMA = {
+            type: "OBJECT",
+            properties: {
+                "pairing_suggestion": { "type": "STRING", "description": "The best food or dessert to pair with this coffee flavor profile." },
+                "marketing_description": { "type": "STRING", "description": "A creative, professional, and poetic description of the coffee's flavor and experience, limited to 3 sentences." }
+            },
+            propertyOrdering: ["pairing_suggestion", "marketing_description"]
+        };
+
+        // Función de utilidad para manejar peticiones con backoff exponencial
+        async function exponentialBackoffFetch(url, options, retries = 0) {
+            try {
+                const response = await fetch(url, options);
+                if (response.status === 429 && retries < MAX_RETRIES) {
+                    const delay = INITIAL_DELAY_MS * Math.pow(2, retries) + Math.random() * 1000;
+                    // Console.log(`Rate limit exceeded. Retrying in ${delay / 1000}s...`);
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    return exponentialBackoffFetch(url, options, retries + 1);
+                }
+                if (!response.ok) {
+                    const errorBody = await response.text();
+                    throw new Error(`HTTP error! status: ${response.status}. Body: ${errorBody}`);
+                }
+                return response;
+            } catch (error) {
+                if (retries < MAX_RETRIES) {
+                    const delay = INITIAL_DELAY_MS * Math.pow(2, retries) + Math.random() * 1000;
+                    // Console.log(`Fetch error. Retrying in ${delay / 1000}s...`);
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    return exponentialBackoffFetch(url, options, retries + 1);
+                }
+                throw error;
+            }
+        }
+
+        // Función principal para generar el perfil de café
+        async function generateCoffeeProfile(profileText) {
+            const systemPrompt = `Eres un experto mundial en cata de café y marketing de especialidad. Tu tarea es analizar un perfil de sabor de café proporcionado por el usuario y, basándote en la información más reciente de maridajes (usa Google Search), generar dos salidas en el idioma del usuario (español): un maridaje de comida y una descripción de marketing poética y profesional de tres oraciones para el café.`;
+            const userQuery = `El perfil de sabor del café es: "${profileText}". Genera el maridaje y la descripción.`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                // Habilitar Google Search para obtener maridajes realistas
+                tools: [{ "google_search": {} }], 
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                },
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: RESPONSE_SCHEMA
+                }
+            };
+
+            const options = {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            };
+
+            const response = await exponentialBackoffFetch(API_URL, options);
+            const result = await response.json();
+
+            const candidate = result.candidates?.[0];
+
+            if (candidate && candidate.content?.parts?.[0]?.text) {
+                const jsonText = candidate.content.parts[0].text;
+                // Parsear el texto JSON
+                return JSON.parse(jsonText);
+            } else {
+                throw new Error("No se pudo obtener una respuesta válida del modelo Gemini.");
+            }
+        }
+        // --- Fin de Lógica Gemini API ---
+
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            
+            // 1. Initialize Firebase and wait for authentication
+            await initializeFirebase();
+            
+            // --- Animación de Fade-In al hacer Scroll (Apple Aesthetic) ---
+            const sections = document.querySelectorAll('.content-section');
+            
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                        // Dejar de observar una vez que ha aparecido para no ejecutarlo constantemente
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+            // --- Lógica del Generador de Perfiles de Café (Gemini API) ---
+            const profileForm = document.getElementById('coffeeProfileForm');
+            const profileInput = document.getElementById('profileInput');
+            const generateButton = document.getElementById('generateButton');
+            const loader = document.getElementById('loader');
+            const resultCard = document.getElementById('resultCard');
+            const pairingResult = document.getElementById('pairingResult');
+            const descriptionResult = document.getElementById('descriptionResult');
+            const errorBox = document.getElementById('errorBox');
+            const errorMessage = document.getElementById('errorMessage');
+
+            profileForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const profileText = profileInput.value.trim();
+
+                if (profileText.length < 10) {
+                    errorMessage.textContent = "Por favor, introduce una descripción más detallada del perfil de sabor del café.";
+                    errorBox.classList.remove('hidden');
+                    setTimeout(() => errorBox.classList.add('hidden'), 5000);
+                    return;
+                }
+                
+                // Ocultar resultados y errores anteriores, mostrar loader
+                resultCard.classList.add('hidden');
+                errorBox.classList.add('hidden');
+                loader.classList.remove('hidden');
+                generateButton.disabled = true;
+
+                try {
+                    const result = await generateCoffeeProfile(profileText);
+                    
+                    // Mostrar resultados
+                    pairingResult.textContent = result.pairing_suggestion;
+                    descriptionResult.textContent = result.marketing_description;
+                    
+                    resultCard.classList.remove('hidden');
+
+                } catch (error) {
+                    console.error("Error al generar perfil de café:", error);
+                    errorMessage.textContent = `Hubo un problema con la IA: ${error.message}`;
+                    errorBox.classList.remove('hidden');
+                } finally {
+                    loader.classList.add('hidden');
+                    generateButton.disabled = false;
+                }
+            });
+
+            // --- Lógica del Formulario de Lista de Espera (Waitlist) ---
+            const waitlistForm = document.getElementById('waitlistForm');
+            const emailInput = document.getElementById('emailInput');
+            const messageElement = document.getElementById('message');
+            const submitButton = document.getElementById('submitButton');
+            
+            waitlistForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const email = emailInput.value.trim();
+
+                if (!email) return;
+
+                submitButton.disabled = true;
+                messageElement.textContent = "Guardando...";
+                messageElement.classList.remove('opacity-0', 'text-green-400', 'text-red-400');
+                messageElement.classList.add('opacity-100', 'text-green-400'); // Asume color de éxito inicialmente
+
+                try {
+                    const waitlistRef = getWaitlistCollectionRef();
+                    if (!waitlistRef) throw new Error("Firebase no inicializado correctamente.");
+
+                    await addDoc(waitlistRef, {
+                        email: email,
+                        timestamp: serverTimestamp(),
+                        userId: userId // Guarda el ID del usuario que envió el formulario
+                    });
+
+                    messageElement.textContent = "¡Gracias por registrarte! Te contactaremos pronto.";
+                    emailInput.value = ''; // Limpia la entrada
+
+                } catch (error) {
+                    console.error("Error al guardar email en Firestore:", error);
+                    messageElement.textContent = "Error al guardar. Inténtalo de nuevo.";
+                    messageElement.classList.replace('text-green-400', 'text-red-400');
+                } finally {
+                    submitButton.disabled = false;
+                    setTimeout(() => {
+                        messageElement.classList.remove('opacity-100');
+                        messageElement.classList.add('opacity-0');
+                    }, 5000);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
